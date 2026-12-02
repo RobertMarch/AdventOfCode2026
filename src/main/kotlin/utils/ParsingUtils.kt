@@ -23,4 +23,10 @@ object ParsingUtils {
 
         return resultMap;
     }
+
+    fun <T> countItemsIntoMap(listToCount: List<T>): Map<T, Int> {
+        val countMap: MutableMap<T, Int> = mutableMapOf()
+        listToCount.forEach { countMap.compute(it) { _, value -> (value ?: 0) + 1} }
+        return countMap
+    }
 }

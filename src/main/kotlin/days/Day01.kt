@@ -1,5 +1,7 @@
 package days
 
+import utils.ParsingUtils
+
 class Day01 : Day(1) {
 
     override fun solvePartOne(inputString: String): Int {
@@ -12,10 +14,7 @@ class Day01 : Day(1) {
     }
 
     override fun solvePartTwo(inputString: String): Int {
-        val supplyCountById: MutableMap<Int, Int> = mutableMapOf()
-        inputString.lines()
-            .map { it.toInt() }
-            .forEach { supplyCountById.compute(it) { _, value -> (value ?: 0) + 1} }
+        val supplyCountById: Map<Int, Int> = ParsingUtils.countItemsIntoMap(inputString.lines().map { it.toInt() })
 
         return supplyCountById.keys.sortedBy { supplyCountById[it] }.take(3).reduce { acc, l -> acc * l }
     }
